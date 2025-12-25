@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile | Orange Horizon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lora:italic@1&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* 柔和的日落渐变背景 */
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 50%, #FFCCBC 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            color: #4A2C2A;
+        }
+
+        /* 玻璃拟态核心样式 */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px 0 rgba(255, 157, 108, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px 0 rgba(255, 157, 108, 0.2);
+        }
+
+        /* 头像呼吸灯效果 */
+        .avatar-glow {
+            position: relative;
+        }
+        .avatar-glow::after {
+            content: '';
+            position: absolute;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #FF9D6C, #FFD180);
+            z-index: -1;
+            opacity: 0.6;
+            filter: blur(8px);
+            animation: pulse 4s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.08); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+
+        .font-serif-italic { font-family: 'Lora', serif; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <main class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-3 gap-5">
+        
+        <section class="md:col-span-2 glass-card rounded-[2.5rem] p-10 flex flex-col md:flex-row items-center md:items-start gap-8">
+            <div class="avatar-glow">
+                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="Avatar" class="w-32 h-32 rounded-full border-4 border-white bg-white">
+            </div>
+            <div class="text-center md:text-left space-y-3">
+                <h1 class="text-4xl font-bold tracking-tight text-orange-900">Your Identity</h1>
+                <p class="text-lg text-orange-800/80 font-serif-italic leading-relaxed">
+                    "在 Web3 的去中心化浪潮与 AI 的奇点间，<br>寻找属于数字世界的安静地平线。"
+                </p>
+                <div class="flex flex-wrap justify-center md:justify-start gap-2 pt-2">
+                    <span class="px-4 py-1.5 bg-orange-500/10 rounded-full text-xs font-semibold text-orange-700 uppercase tracking-widest border border-orange-500/20">Web3 Enthusiast</span>
+                    <span class="px-4 py-1.5 bg-orange-500/10 rounded-full text-xs font-semibold text-orange-700 uppercase tracking-widest border border-orange-500/20">AI Researcher</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-[2.5rem] p-8 flex flex-col justify-center space-y-6">
+            <a href="https://twitter.com/baotingting01" target="_blank" class="flex items-center justify-between group p-2">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-white/50 rounded-2xl group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="twitter" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-orange-900 uppercase text-sm tracking-widest">Twitter</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-all text-orange-500"></i>
+            </a>
+            
+            <a href="https://t.me/szfelcwy" target="_blank" class="flex items-center justify-between group p-2">
+                <div class="flex items-center space-x-4">
+                    <div class="p-3 bg-white/50 rounded-2xl group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
+                        <i data-lucide="send" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-bold text-orange-900 uppercase text-sm tracking-widest">Telegram</span>
+                </div>
+                <i data-lucide="arrow-up-right" class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-all text-orange-500"></i>
+            </a>
+        </section>
+
+        <section class="glass-card rounded-[2.5rem] p-8 space-y-4">
+            <div class="flex items-center space-x-2 text-orange-800/60 uppercase text-[10px] font-black tracking-[0.2em]">
+                <i data-lucide="wallet" class="w-4 h-4"></i>
+                <span>Chain Identity</span>
+            </div>
+            <div>
+                <div class="text-xl font-mono font-bold text-orange-900">cryptolocke.eth</div>
+                <p class="text-xs text-orange-800/40 mt-1 truncate">0x71C...3902A5b</p>
+            </div>
+            <div class="h-24 w-full bg-gradient-to-br from-orange-200/50 to-orange-100/30 rounded-2xl flex items-center justify-center border border-white/20">
+                <i data-lucide="blocks" class="w-10 h-10 text-orange-300"></i>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-[2.5rem] p-8 space-y-4">
+            <div class="flex items-center space-x-2 text-orange-800/60 uppercase text-[10px] font-black tracking-[0.2em]">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>AI Thinking</span>
+            </div>
+            <p class="text-sm font-medium leading-relaxed text-orange-900/80 italic">
+                "正在微调一个关于 Web3 链上数据的轻量化模型，让数据不仅是代码，更是故事。"
+            </p>
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-orange-400 rounded-full animate-pulse"></span>
+                <span class="text-[10px] text-orange-500 font-bold uppercase">Training in progress</span>
+            </div>
+        </section>
+
+        <section class="glass-card rounded-[2.5rem] p-8 flex flex-col items-center justify-between text-center">
+            <div class="w-16 h-16 bg-white/40 rounded-full flex items-center justify-center relative">
+                <div class="absolute inset-0 border-2 border-orange-400 border-dashed rounded-full animate-[spin_10s_linear_infinite]"></div>
+                <i data-lucide="music" class="w-6 h-6 text-orange-600"></i>
+            </div>
+            <div class="mt-4">
+                <h3 class="text-sm font-bold text-orange-900">Lofi Vibes</h3>
+                <p class="text-[10px] text-orange-700/50">Sunset Ambient</p>
+            </div>
+            <div class="flex space-x-3 mt-4">
+                <button class="hover:scale-110 transition-transform"><i data-lucide="skip-back" class="w-4 h-4"></i></button>
+                <button class="bg-orange-500 text-white p-2 rounded-full hover:bg-orange-600 shadow-lg shadow-orange-500/30"><i data-lucide="play" class="w-4 h-4 fill-current"></i></button>
+                <button class="hover:scale-110 transition-transform"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 激活所有 Lucide 图标
+        lucide.createIcons();
+    </script>
+</body>
+</html>
